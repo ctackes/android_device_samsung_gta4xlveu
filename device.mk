@@ -307,6 +307,17 @@ PRODUCT_PACKAGES += \
     vndservice \
     vndservicemanager
 
+# Optional FFmpeg HIDL audio store. Keep the include valid in both modes.
+GTA4XLVE_FFMPEG_AUDIO ?= true
+ifeq ($(GTA4XLVE_FFMPEG_AUDIO),true)
+PRODUCT_PACKAGES += vendor.ffmpeg.audio-c2-service
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/media/media_codecs_ffmpeg_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_ffmpeg_audio.xml
+else
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/media/media_codecs_ffmpeg_empty.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_ffmpeg_audio.xml
+endif
+
 # Shipping level
 PRODUCT_SHIPPING_API_LEVEL := 30
 

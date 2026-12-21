@@ -51,3 +51,6 @@
 
 # Reporting-only standard thermal HAL.
 /vendor/bin/hw/android\.hardware\.thermal-service\.pixel    u:object_r:hal_thermal_default_exec:s0
+
+# Secondary FFmpeg audio service.
+/(vendor|system/vendor)/bin/hw/vendor\.ffmpeg\.audio-c2-service                                          u:object_r:mediacodec_exec:s0
