@@ -58,25 +58,6 @@
         <Setting name="max-video-encoder-input-buffers" value="11" />
     </Settings>
     <Decoders>
-        <MediaCodec name="c2.ffmpeg.ac3.decoder" type="audio/ac3">
-            <Attribute name="software-codec" />
-            <Limit name="channel-count" max="6" />
-            <Limit name="sample-rate" ranges="32000,44100,48000" />
-            <Limit name="bitrate" range="32000-640000" />
-        </MediaCodec>
-        <MediaCodec name="c2.ffmpeg.eac3.decoder" type="audio/eac3">
-            <Attribute name="software-codec" />
-            <Limit name="channel-count" max="8" />
-            <Limit name="sample-rate" ranges="16000,22050,24000,32000,44100,48000" />
-            <Limit name="bitrate" range="32000-6144000" />
-        </MediaCodec>
-        <MediaCodec name="c2.ffmpeg.dts.decoder" type="audio/vnd.dts">
-            <Attribute name="software-codec" />
-            <Limit name="channel-count" max="6" />
-            <Limit name="sample-rate" ranges="44100,48000" />
-            <Limit name="bitrate" range="96000-1524000" />
-        </MediaCodec>
-
         <!-- C2 decoders -->
         <MediaCodec name="c2.qti.avc.decoder" type="video/avc">
             <Alias name="OMX.qcom.video.decoder.avc" />
@@ -287,5 +268,6 @@
             <Feature name="can-swap-width-height" value="1" />
         </MediaCodec>
     </Encoders>
+    <Include href="media_codecs_ffmpeg_audio.xml" />
 </Included>
 

@@ -166,8 +166,18 @@ PRODUCT_PACKAGES += \
     libcurl.vendor
 
 # Media
-PRODUCT_PACKAGES += \
-    android.hardware.media.c2@1.2-service-ffmpeg
+# Optional FFmpeg HIDL audio store. Keep the include valid in both modes.
+GTA4XLVE_FFMPEG_AUDIO ?= true
+ifeq ($(GTA4XLVE_FFMPEG_AUDIO),true)
+PRODUCT_PACKAGES += android.hardware.media.c2@1.2-service-ffmpeg
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/media/media_codecs_ffmpeg_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_ffmpeg_audio.xml
+else ifeq ($(GTA4XLVE_FFMPEG_AUDIO),false)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/media/media_codecs_ffmpeg_empty.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_ffmpeg_audio.xml
+else
+$(error GTA4XLVE_FFMPEG_AUDIO must be true or false)
+endif
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml \
